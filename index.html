@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Monu ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+text-align:center;
+background:linear-gradient(45deg,#ff4e50,#ff6a88,#ff99ac);
+color:white;
+overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+.page{
+display:none;
+padding:60px 20px;
+}
+
+.active{
+display:block;
+animation:fade 1.5s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4e50;
+cursor:pointer;
+margin-top:30px;
+}
+
+h1{
+font-size:32px;
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+max-width:500px;
+margin:auto;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1>🎉 Surprise Monu 🎉</h1>
+<p>Click below... someone loves you a lot ❤️</p>
+<button onclick="nextPage()">Open</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h1>Happy Birthday Monu ❤️</h1>
+<p>May your smile shine brighter than the stars ✨</p>
+<button onclick="nextPage()">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1>My Beautiful Monu 💖</h1>
+<p>You are my happiness, my peace and my biggest blessing 🫶</p>
+<button onclick="nextPage()">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>Forever Yours 🌸</h1>
+<p>I promise to always stand by you.  
+Stay cute, stay amazing, stay mine 💕</p>
+</div>
+
+<script>
+let current = 1;
+
+function nextPage(){
+document.getElementById("page"+current).classList.remove("active");
+current++;
+document.getElementById("page"+current).classList.add("active");
+}
+
+/* Hearts generator */
+setInterval(function(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+},500);
+</script>
+
+</body>
+</html>
